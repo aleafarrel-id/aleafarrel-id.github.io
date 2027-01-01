@@ -8,7 +8,7 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://aleafarrel-id.github.io',
+  site: 'https://aleafarrel.my.id',
   server: {
     host: true,
   },

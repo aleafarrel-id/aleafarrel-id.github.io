@@ -21,7 +21,7 @@
   </p>
 
   <p align="center">
-    <a href="https://aleafarrel-id.github.io/"><strong>View Live Website</strong></a>
+    <a href="https://aleafarrel.my.id/"><strong>View Live Website</strong></a>
   </p>
 
 </div>

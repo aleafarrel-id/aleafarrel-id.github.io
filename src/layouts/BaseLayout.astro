@@ -25,6 +25,31 @@ const data = getLocaleData(locale);
 const altUrl = getAlternateUrl(Astro.url.pathname, locale);
 const altLang = locale === "en" ? "id" : "en";
 
+const siteUrl = Astro.site ?? new URL("https://aleafarrel.my.id");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const alternateUrl = new URL(altUrl, siteUrl).href;
+const defaultUrl = new URL("/", siteUrl).href;
+const ogImageUrl = new URL("/project/portofolio.webp", siteUrl).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Alea Farrel - Portfolio",
+      url: defaultUrl,
+      inLanguage: ["en", "id"],
+    },
+    {
+      "@type": "Person",
+      name: "Alea Farrel",
+      url: defaultUrl,
+      jobTitle: "Computer and Network Engineer",
+      sameAs: siteConfig.socials.map((s) => s.url),
+    },
+  ],
+};
+
 // Nav anchors — English at root, Indonesian at /id
 const base = getBasePath(locale);
 
@@ -49,24 +74,11 @@ const emailDomain = emailParts[1] || "";
     <meta name="description" content={data.meta.description} />
     <meta name="author" content="Alea Farrel" />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="google-site-verification"
-      content="_mfdiAU-T99xLdt4qCCcJZQ9pUwmvSkEsoEQYnRBw2k"
-    />
 
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="alternate" hreflang={locale} href={Astro.url.href} />
-    <link
-      rel="alternate"
-      hreflang={altLang}
-      href={new URL(altUrl, Astro.site || "https://aleafarrel-id.github.io")
-        .href}
-    />
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL("/", Astro.site || "https://aleafarrel-id.github.io").href}
-    />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={locale} href={canonicalUrl} />
+    <link rel="alternate" hreflang={altLang} href={alternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
     <link
       rel="preload"
       href="/frame/hero-000.webp"
@@ -80,16 +92,14 @@ const emailDomain = emailParts[1] || "";
     <meta property="og:title" content={data.meta.title} />
     <meta property="og:description" content={data.meta.description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
-    <meta
-      property="og:image"
-      content={new URL(
-        "/og-image.webp",
-        Astro.site || "https://aleafarrel-id.github.io",
-      ).href}
-    />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content="Alea Farrel Portfolio Preview" />
     <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === "id" ? "en_US" : "id_ID"}
+    />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -97,14 +107,14 @@ const emailDomain = emailParts[1] || "";
     <meta name="twitter:creator" content="@alea_farrel" />
     <meta name="twitter:title" content={data.meta.title} />
     <meta name="twitter:description" content={data.meta.description} />
-    <meta
-      name="twitter:image"
-      content={new URL(
-        "/og-image.webp",
-        Astro.site || "https://aleafarrel-id.github.io",
-      ).href}
-    />
+    <meta name="twitter:image" content={ogImageUrl} />
 
+    <!-- Structured Data -->
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
     <meta name="theme-color" content="#1A1A1A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" sizes="any" />
@@ -128,43 +138,51 @@ const emailDomain = emailParts[1] || "";
         <Icon name="bx:bx-x" class="w-8 h-8" aria-hidden="true" />
       </button>
       <nav>
-        <ul
-          style="list-style:none;display:flex;flex-direction:column;align-items:center;gap:2.5rem;padding:0;"
-        >
+        <ul style="list-style:none;display:flex;flex-direction:column;align-items:center;gap:2.5rem;padding:0;">
           <li>
             <a
               href={`${base}/#about`}
               class="mobile-nav-link"
-              aria-label={data.nav.about}>{data.nav.about}</a
+              aria-label={data.nav.about}
             >
+              {data.nav.about}
+            </a>
           </li>
           <li>
             <a
               href={`${base}/#projects`}
               class="mobile-nav-link"
-              aria-label={data.nav.projects}>{data.nav.projects}</a
+              aria-label={data.nav.projects}
             >
+              {data.nav.projects}
+            </a>
           </li>
           <li>
             <a
               href={`${base}/#experience`}
               class="mobile-nav-link"
-              aria-label={data.nav.experience}>{data.nav.experience}</a
+              aria-label={data.nav.experience}
             >
+              {data.nav.experience}
+            </a>
           </li>
           <li>
             <a
               href={`${base}/#gallery`}
               class="mobile-nav-link"
-              aria-label={data.nav.gallery}>{data.nav.gallery}</a
+              aria-label={data.nav.gallery}
             >
+              {data.nav.gallery}
+            </a>
           </li>
           <li>
             <a
               href={`${base}/#contact`}
               class="mobile-nav-link"
-              aria-label={data.nav.contact}>{data.nav.contact}</a
+              aria-label={data.nav.contact}
             >
+              {data.nav.contact}
+            </a>
           </li>
         </ul>
       </nav>
@@ -179,23 +197,28 @@ const emailDomain = emailParts[1] || "";
         <ul class="nav-links">
           <li>
             <a href={`${base}/#about`} aria-label={data.nav.about}>
-              {data.nav.about}</a>
+              {data.nav.about}
+            </a>
           </li>
           <li>
             <a href={`${base}/#projects`} aria-label={data.nav.projects}>
-              {data.nav.projects}</a>
+              {data.nav.projects}
+            </a>
           </li>
           <li>
             <a href={`${base}/#experience`} aria-label={data.nav.experience}>
-              {data.nav.experience}</a>
+              {data.nav.experience}
+            </a>
           </li>
           <li>
             <a href={`${base}/#gallery`} aria-label={data.nav.gallery}>
-              {data.nav.gallery}</a>
+              {data.nav.gallery}
+            </a>
           </li>
           <li>
             <a href={`${base}/#contact`} aria-label={data.nav.contact}>
-              {data.nav.contact}</a>
+              {data.nav.contact}
+            </a>
           </li>
         </ul>
       </nav>
@@ -226,7 +249,8 @@ const emailDomain = emailParts[1] || "";
     <canvas
       id="hero-canvas"
       aria-hidden="true"
-      data-enhance-text={data.hero.enhancing}></canvas>
+      data-enhance-text={data.hero.enhancing}
+    ></canvas>
 
     <main id="main-content">
       <slot />
@@ -239,23 +263,29 @@ const emailDomain = emailParts[1] || "";
             <a
               href={`${base}/`}
               class="footer-logo"
-              aria-label="AF. - Alea Farrel Home">AF<span>.</span></a
+              aria-label="AF. - Alea Farrel Home"
             >
-            <p class="footer-description">
-              {data.footer.description}
-            </p>
+              AF<span>.</span>
+            </a>
+            <p class="footer-description">{data.footer.description}</p>
           </div>
 
           <div class="footer-nav">
             <div class="footer-nav-col">
               <span class="footer-nav-title">Menu</span>
               <ul>
-                <li><a href={`${base}/#about`}>{data.nav.about}</a></li>
-                <li><a href={`${base}/#projects`}>{data.nav.projects}</a></li>
+                <li>
+                  <a href={`${base}/#about`}>{data.nav.about}</a>
+                </li>
+                <li>
+                  <a href={`${base}/#projects`}>{data.nav.projects}</a>
+                </li>
                 <li>
                   <a href={`${base}/#experience`}>{data.nav.experience}</a>
                 </li>
-                <li><a href={`${base}/#gallery`}>{data.nav.gallery}</a></li>
+                <li>
+                  <a href={`${base}/#gallery`}>{data.nav.gallery}</a>
+                </li>
               </ul>
             </div>
             <div class="footer-nav-col">
@@ -265,16 +295,18 @@ const emailDomain = emailParts[1] || "";
                   <a
                     href={instagramUrl}
                     target="_blank"
-                    rel="noopener noreferrer">Instagram</a
+                    rel="noopener noreferrer"
                   >
+                    Instagram
+                  </a>
                 </li>
                 <li>
                   <a href={`mailto:${emailUser}@${emailDomain}`}>Email</a>
                 </li>
                 <li>
-                  <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-                    >GitHub</a
-                  >
+                  <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
                 </li>
               </ul>
             </div>
@@ -284,9 +316,8 @@ const emailDomain = emailParts[1] || "";
         <div class="footer-bottom">
           <div class="footer-copyright">
             <p>
-              &copy; {new Date().getFullYear()} Alea Farrel. {
-                data.footer.rights
-              }
+              &copy; {new Date().getFullYear()} Alea Farrel.{" "}
+              {data.footer.rights}
             </p>
             <p class="footer-tech">{data.footer.built_with}</p>
           </div>
