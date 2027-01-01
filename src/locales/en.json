@@ -49,74 +49,6 @@
     "github_button": "View GitHub",
     "items": [
       {
-        "id": "rapidtextergui",
-        "name": "Rapid Texter GUI",
-        "description": "Modern typing speed test with stunning GUI interface. Test your finger speed and mental accuracy.",
-        "image": "/project/rapidtextergui.webp",
-        "link": "https://aleafarrel-id.github.io/rapidtextergui/",
-        "category": "Desktop",
-        "tags": [
-          "C++",
-          "Qt",
-          "Desktop App"
-        ]
-      },
-      {
-        "id": "rapidtextertui",
-        "name": "Rapid Texter TUI",
-        "description": "Terminal-based typing trainer with real-time feedback directly from the terminal.",
-        "image": "/project/rapidtextertui.webp",
-        "link": "https://aleafarrel-id.github.io/rapidtextertui/",
-        "category": "CLI",
-        "tags": [
-          "C++",
-          "Terminal",
-          "CLI App"
-        ]
-      },
-      {
-        "id": "enigmorph",
-        "name": "Enigmorph",
-        "description": "A modern portable Enigma-style encryption application with password and PIN-based shifting.",
-        "image": "/project/enigmorph.webp",
-        "link": "https://github.com/aleafarrel-id/enigmorph",
-        "category": "Desktop",
-        "tags": [
-          "C++",
-          "Qt",
-          "Desktop App"
-        ]
-      },
-      {
-        "id": "aircursor",
-        "name": "Alea AirCursor",
-        "description": "A gesture-based cursor controller, designed for vision-based interaction.",
-        "image": "/project/aircursor.webp",
-        "link": "https://github.com/aleafarrel-id/alea-aircursor",
-        "category": "Desktop",
-        "tags": [
-          "Python",
-          "PyQt",
-          "MediaPipe",
-          "Desktop App"
-        ]
-      },
-      {
-        "id": "aleas-intelligence",
-        "name": "Alea's Intelligence",
-        "description": "AI Chat Web-UI with Speech-to-Text powered by Whisper AI and support OpenRouter/Groq API integration.",
-        "image": "/project/aleas-intelligence.webp",
-        "link": "https://github.com/aleafarrel-id/aleas-intelligence",
-        "category": "Web",
-        "tags": [
-          "Whisper AI",
-          "OpenRouter",
-          "Groq",
-          "PHP",
-          "Web App"
-        ]
-      },
-      {
         "id": "tkj-inventory",
         "name": "TKJ Inventory",
         "description": "The inventory management system for SMKN 1 Seyegan's Computer Network Engineering program.",
@@ -154,6 +86,22 @@
           "Offline First",
           "Aladhan API",
           "Mobile App"
+        ]
+      },
+      {
+        "id": "vexel",
+        "name": "Vexel",
+        "description": "Self-hosted & cloud-ready file workspace combining homelab simplicity with cloud scalability and a desktop-class interface.",
+        "image": "/project/vexel.webp",
+        "link": "https://github.com/aleafarrel-id/vexel",
+        "category": "Web",
+        "tags": [
+          "Bun",
+          "TypeScript",
+          "Hono",
+          "Drizzle ORM",
+          "React",
+          "Docker"
         ]
       }
     ]
